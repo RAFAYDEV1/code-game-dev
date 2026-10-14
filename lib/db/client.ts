@@ -28,6 +28,7 @@ const STORAGE_KEYS = {
   COURSES: 'devquest_courses_v1',
   MODULES: 'devquest_modules_v1',
   LESSONS: 'devquest_lessons_v1',
+  LESSON_SEED_VERSION: 'devquest_lesson_seed_version',
   QUIZZES: 'devquest_quizzes_v1',
   PROJECTS: 'devquest_projects_v1',
   MODULE_ACCESS: 'devquest_module_access_v1',
@@ -71,6 +72,7 @@ class DatabaseClient {
     localStorage.removeItem(STORAGE_KEYS.COURSES);
     localStorage.removeItem(STORAGE_KEYS.MODULES);
     localStorage.removeItem(STORAGE_KEYS.LESSONS);
+    localStorage.removeItem(STORAGE_KEYS.LESSON_SEED_VERSION);
     localStorage.removeItem(STORAGE_KEYS.QUIZZES);
     localStorage.removeItem(STORAGE_KEYS.PROJECTS);
     localStorage.removeItem(STORAGE_KEYS.MODULE_ACCESS);
@@ -130,6 +132,14 @@ class DatabaseClient {
         },
       ];
       this.setItem(STORAGE_KEYS.BADGES, initialBadges);
+    }
+
+    if (localStorage.getItem(STORAGE_KEYS.LESSON_SEED_VERSION) !== '2') {
+      const lessons = this.getItem<Lesson[]>(STORAGE_KEYS.LESSONS, INITIAL_LESSONS);
+      const lessonIds = new Set(lessons.map((lesson) => lesson.id));
+      const newLessons = INITIAL_LESSONS.filter((lesson) => !lessonIds.has(lesson.id));
+      this.setItem(STORAGE_KEYS.LESSONS, [...lessons, ...newLessons]);
+      localStorage.setItem(STORAGE_KEYS.LESSON_SEED_VERSION, '2');
     }
   }
 

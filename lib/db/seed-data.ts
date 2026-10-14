@@ -976,6 +976,457 @@ Strict Constraints:
       'Practice asking AI for both architecture and edge cases.'
     ],
     created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-html-3',
+    module_id: 'mod-html',
+    title: 'Lesson 3: Semantic Layout & Accessible Content',
+    slug: 'semantic-layout-accessibility',
+    order_index: 3,
+    xp_reward: 65,
+    duration_mins: 20,
+    summary: 'Structure pages with meaningful landmarks, lists, images, and accessible names.',
+    theory_content: `### Give Every Element a Meaning
+
+Semantic HTML describes the purpose of content, not just its appearance. Use \`header\`, \`nav\`, \`main\`, \`section\`, and \`footer\` to expose clear page landmarks. Choose headings in a logical order, label controls, and provide useful alternative text for informative images. Native elements also include keyboard behavior that generic containers do not.
+
+\`\`\`html
+<header><h1>Field Guide</h1></header>
+<main>
+  <article aria-labelledby="entry-title">
+    <h2 id="entry-title">Mountain Finch</h2>
+    <img src="finch.jpg" alt="A small finch perched on a branch" />
+    <p>Observed near the northern ridge.</p>
+  </article>
+</main>
+\`\`\`
+
+Prefer a button for an action and a link for navigation. Do not use a heading only because its default size looks right; style the correct heading level with CSS.`,
+    starter_code: {
+      html: `<div class="guide">
+  <h1>Trail Guide</h1>
+  <div class="entry">
+    <h2>River Path</h2>
+    <p>Three miles through the valley.</p>
+    <a href="#map">View map</a>
+  </div>
+</div>`,
+      css: `.guide { max-width: 42rem; margin: 2rem auto; font-family: sans-serif; }
+.entry { padding: 1rem; border: 1px solid #64748b; }`,
+      js: '',
+    },
+    instructions: [
+      'Replace the generic containers with semantic landmarks and an article.',
+      'Add a labeled navigation list and an image with accurate alternative text.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-html-4',
+    module_id: 'mod-html',
+    title: 'Lesson 4: Advanced Forms, Media & Metadata',
+    slug: 'advanced-forms-media-metadata',
+    order_index: 4,
+    xp_reward: 75,
+    duration_mins: 25,
+    summary: 'Build robust forms and responsive media with native browser features.',
+    theory_content: `### Build on the Browser's Native Capabilities
+
+Well-designed forms connect labels to controls, group related choices with \`fieldset\` and \`legend\`, and use the right input types. Native constraints such as \`required\` and \`minlength\` improve feedback, but server-side validation is still required for real applications. Use \`picture\` or \`srcset\` for responsive images, captions for video, and descriptive metadata in the document head.
+
+Keep controls operable by keyboard and show errors next to the relevant field. Never rely on placeholder text as the only label.`,
+    starter_code: {
+      html: `<form>
+  <h1>Workshop Registration</h1>
+  <label for="email">Email</label>
+  <input id="email" type="email" required />
+  <button>Register</button>
+</form>`,
+      css: `form { display: grid; gap: 0.75rem; max-width: 24rem; margin: 2rem auto; }
+input, button { padding: 0.7rem; }`,
+      js: '',
+    },
+    instructions: [
+      'Group two related choices with fieldset and legend, and add helpful constraints.',
+      'Add a responsive image example and a page description in the document head.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-css-3',
+    module_id: 'mod-css',
+    title: 'Lesson 3: Responsive Layouts with Grid & Breakpoints',
+    slug: 'responsive-grid-layouts',
+    order_index: 3,
+    xp_reward: 70,
+    duration_mins: 25,
+    summary: 'Combine CSS Grid and mobile-first breakpoints to create adaptable page layouts.',
+    theory_content: `### Design for a Range of Viewports
+
+CSS Grid handles two-dimensional layouts: define columns and rows, then place content into a clear structure. Flexible tracks such as \`minmax()\` and \`repeat()\` let the browser fit content without hard-coding every width. Start with a narrow layout, then add breakpoints only when the content needs more room.
+
+\`\`\`css
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+\`\`\`
+
+Use intrinsic sizing where possible, test long text, and avoid horizontal scrolling at small widths.`,
+    starter_code: {
+      html: `<main class="catalog">
+  <h1>Expedition Gear</h1>
+  <section class="cards">
+    <article>Map</article><article>Compass</article><article>Lantern</article>
+  </section>
+</main>`,
+      css: `.catalog { max-width: 64rem; margin: auto; padding: 1rem; }
+.cards { display: grid; gap: 1rem; }
+.cards article { padding: 2rem; background: #dbeafe; }`,
+      js: '',
+    },
+    instructions: [
+      'Create a responsive grid using minmax and auto-fit.',
+      'Add a mobile-first breakpoint that changes spacing and heading size.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-css-4',
+    module_id: 'mod-css',
+    title: 'Lesson 4: Design Systems, Motion & Accessibility',
+    slug: 'css-design-systems-motion-accessibility',
+    order_index: 4,
+    xp_reward: 80,
+    duration_mins: 25,
+    summary: 'Use custom properties and restrained motion while respecting user preferences.',
+    theory_content: `### Make Styles Consistent and Inclusive
+
+CSS custom properties centralize color, spacing, and type scales so one change can update an entire interface. Use transitions for state changes and reserve keyframe animation for purposeful movement. Motion can help explain a change, but it must not block interaction or cause discomfort. Respect \`prefers-reduced-motion\` and maintain contrast in every state.
+
+Prefer a small set of reusable tokens over repeated magic numbers. Check focus-visible styles and hover, active, disabled, and reduced-motion states before calling a component complete.`,
+    starter_code: {
+      html: `<button class="quest-button">Start quest</button>`,
+      css: `:root { --accent: #047857; --space: 0.75rem; }
+.quest-button { padding: var(--space) 1rem; background: var(--accent); color: white; border: 0; }
+.quest-button:hover { transform: translateY(-2px); }`,
+      js: '',
+    },
+    instructions: [
+      'Create reusable color and spacing custom properties for the component.',
+      'Add a visible keyboard focus state and disable motion when reduced motion is preferred.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-js-3',
+    module_id: 'mod-js',
+    title: 'Lesson 3: Functions, Scope & Defensive Logic',
+    slug: 'functions-scope-defensive-logic',
+    order_index: 3,
+    xp_reward: 70,
+    duration_mins: 20,
+    summary: 'Break problems into reusable functions and handle invalid input deliberately.',
+    theory_content: `### Turn Steps into Small Functions
+
+Functions name a task, accept inputs, and return results. Keep them focused so they are easy to test and reuse. Block scope from \`let\` and \`const\` limits where values can change. Validate assumptions at boundaries, use early returns for invalid cases, and avoid mutating shared state when a calculated result will do.
+
+\`\`\`javascript
+function calculateTotal(prices) {
+  if (!Array.isArray(prices)) return 0;
+  return prices.reduce((total, price) => total + price, 0);
+}
+\`\`\`
+
+Think through empty inputs, unexpected types, and boundary values before testing the happy path.`,
+    starter_code: {
+      html: `<label>Scores <input id="scores" value="12, 18, 25" /></label>
+<button id="calculate">Calculate average</button>
+<p id="result" aria-live="polite"></p>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+input, button { padding: 0.5rem; }`,
+      js: `function average(values) {
+  // Validate input, convert values, and return a safe average.
+}
+document.getElementById('calculate').addEventListener('click', () => {
+  const values = document.getElementById('scores').value.split(',');
+  document.getElementById('result').textContent = average(values);
+});`,
+    },
+    instructions: [
+      'Implement average as a pure function that ignores invalid numbers safely.',
+      'Handle an empty list and test several input combinations.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-js-4',
+    module_id: 'mod-js',
+    title: 'Lesson 4: Objects, Data Modeling & Transformations',
+    slug: 'objects-data-modeling-transformations',
+    order_index: 4,
+    xp_reward: 85,
+    duration_mins: 25,
+    summary: 'Model related data with objects and transform collections without hidden mutation.',
+    theory_content: `### Choose Data Structures for the Problem
+
+Objects describe one entity with named properties; arrays represent ordered collections. A useful model makes relationships explicit and keeps repeated values in one place. Transform collections with \`map()\`, \`filter()\`, and \`reduce()\`. These methods return new values, which makes the flow easier to reason about than changing an array while iterating over it.
+
+Separate data from rendering logic, use stable IDs instead of display names as identity, and write transformations that can be tested without a browser.`,
+    starter_code: {
+      html: `<h1>Quest Board</h1><ul id="quests"></ul>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+li { margin: 0.5rem 0; }`,
+      js: `const quests = [
+  { id: 1, title: 'Learn arrays', done: true },
+  { id: 2, title: 'Model a collection', done: false },
+  { id: 3, title: 'Test transformations', done: false }
+];
+const remaining = quests.filter((quest) => !quest.done);
+document.getElementById('quests').innerHTML = remaining
+  .map((quest) => '<li>' + quest.title + '</li>')
+  .join('');`,
+    },
+    instructions: [
+      'Add a priority field and sort a copied array without mutating the source.',
+      'Render the remaining quest count and handle an empty collection.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-dom-2',
+    module_id: 'mod-dom-async',
+    title: 'Lesson 2: DOM Events, Delegation & Safe Rendering',
+    slug: 'dom-events-delegation-safe-rendering',
+    order_index: 2,
+    xp_reward: 75,
+    duration_mins: 25,
+    summary: 'Respond to user actions efficiently and render untrusted text safely.',
+    theory_content: `### Connect Interaction to Structure
+
+The DOM is a live tree of nodes. Event listeners let the page respond to input; event delegation places one listener on a stable parent and checks which child initiated the event. This is useful for lists that change over time. Prefer \`textContent\` when displaying user-provided text; assigning untrusted strings to \`innerHTML\` can turn data into executable markup.
+
+Use semantic controls, support keyboard activation, and remove listeners when their owner is no longer needed.`,
+    starter_code: {
+      html: `<form id="quest-form"><input id="quest-name" required aria-label="Quest name" /><button>Add</button></form>
+<ul id="quest-list"></ul>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+li { padding: 0.5rem; }`,
+      js: `const list = document.getElementById('quest-list');
+document.getElementById('quest-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const item = document.createElement('li');
+  item.textContent = document.getElementById('quest-name').value;
+  list.append(item);
+  event.currentTarget.reset();
+});`,
+    },
+    instructions: [
+      'Add a remove button to each list item using one delegated click listener.',
+      'Ensure all displayed quest text is inserted as text, never parsed as HTML.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-dom-3',
+    module_id: 'mod-dom-async',
+    title: 'Lesson 3: Reliable API States & Request Cancellation',
+    slug: 'api-states-request-cancellation',
+    order_index: 3,
+    xp_reward: 90,
+    duration_mins: 30,
+    summary: 'Build resilient data views with loading, error, empty, and success states.',
+    theory_content: `### Treat the Network as Unreliable
+
+An API view needs more than a success path. Represent loading, failure, empty results, and usable data explicitly so users always know what happened. Check \`response.ok\` before parsing, validate the shape of returned data, and provide a retry action. Use \`AbortController\` to cancel requests when a view changes or a newer request replaces an older one.
+
+Do not expose private tokens in client code. Keep endpoints, permissions, and returned data appropriate for the current user.`,
+    starter_code: {
+      html: `<button id="load">Load entries</button>
+<p id="status" aria-live="polite">Ready</p>
+<ul id="entries"></ul>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+[aria-live] { min-height: 1.5rem; }`,
+      js: `async function loadEntries() {
+  const status = document.getElementById('status');
+  status.textContent = 'Loading...';
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5');
+    if (!response.ok) throw new Error('Request failed');
+    const entries = await response.json();
+    status.textContent = entries.length ? 'Entries loaded' : 'No entries found';
+  } catch {
+    status.textContent = 'Could not load entries. Try again.';
+  }
+}
+document.getElementById('load').addEventListener('click', loadEntries);`,
+    },
+    instructions: [
+      'Render the returned entries with DOM nodes and textContent.',
+      'Add request cancellation and ensure an earlier response cannot replace newer results.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-react-2',
+    module_id: 'mod-react',
+    title: 'Lesson 2: State, Forms & Derived UI',
+    slug: 'react-state-forms-derived-ui',
+    order_index: 2,
+    xp_reward: 85,
+    duration_mins: 25,
+    summary: 'Manage controlled inputs and derive interface output from a single source of state.',
+    theory_content: `### Let State Describe the Interface
+
+React state is the source of truth for values that change over time. A controlled input receives its current value from state and reports edits through \`onChange\`. Keep state minimal: calculate values such as counts and filtered lists during render rather than storing copies that can drift out of sync. Give mapped elements stable keys that represent their identity.
+
+Move state to the closest common owner when sibling components need to share it. Update objects and arrays immutably so React can detect changes.`,
+    starter_code: {
+      html: `<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+li { margin: 0.5rem 0; }`,
+      js: `const { useState } = React;
+function QuestList() {
+  const [name, setName] = useState('');
+  const [quests, setQuests] = useState([]);
+  return <form onSubmit={(event) => {
+    event.preventDefault();
+    if (name.trim()) setQuests([...quests, { id: Date.now(), name: name.trim() }]);
+    setName('');
+  }}>
+    <input value={name} onChange={(event) => setName(event.target.value)} />
+    <button>Add quest</button>
+    <ul>{quests.map((quest) => <li key={quest.id}>{quest.name}</li>)}</ul>
+  </form>;
+}
+ReactDOM.render(<QuestList />, document.getElementById('root'));`,
+    },
+    instructions: [
+      'Add a controlled filter input that narrows the visible quests.',
+      'Show the result count as derived UI and handle an empty state.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-react-3',
+    module_id: 'mod-react',
+    title: 'Lesson 3: Effects, Data Fetching & Component Boundaries',
+    slug: 'react-effects-data-fetching-boundaries',
+    order_index: 3,
+    xp_reward: 95,
+    duration_mins: 30,
+    summary: 'Synchronize with external systems carefully and divide UI into clear responsibilities.',
+    theory_content: `### Use Effects for External Synchronization
+
+Effects synchronize a component with systems outside React, such as a network request or browser event. They are not a general place to calculate derived state. Include every reactive dependency and clean up subscriptions or outstanding requests when the component changes or unmounts. Keep data loading, presentation, and reusable controls in components with clear responsibilities.
+
+Always represent loading and error states. For larger applications, prefer framework or query-library data-fetching patterns that handle caching and request coordination.`,
+    starter_code: {
+      html: `<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>`,
+      css: `body { font: 1rem sans-serif; padding: 2rem; }
+.error { color: #b91c1c; }`,
+      js: `const { useEffect, useState } = React;
+function EntryPanel() {
+  const [entries, setEntries] = useState([]);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('https://jsonplaceholder.typicode.com/todos?_limit=5', { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw new Error('Request failed'); return response.json(); })
+      .then(setEntries)
+      .catch((requestError) => { if (requestError.name !== 'AbortError') setError(requestError.message); });
+    return () => controller.abort();
+  }, []);
+  return error ? <p className="error">{error}</p> : <p>{entries.length} entries loaded</p>;
+}
+ReactDOM.render(<EntryPanel />, document.getElementById('root'));`,
+    },
+    instructions: [
+      'Add an explicit loading state and an accessible retry action.',
+      'Extract the entry display into a component that accepts data through props.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-ai-2',
+    module_id: 'mod-ai',
+    title: 'Lesson 2: Context Engineering & Iterative AI Workflows',
+    slug: 'context-engineering-iterative-ai-workflows',
+    order_index: 2,
+    xp_reward: 90,
+    duration_mins: 25,
+    summary: 'Give coding assistants bounded context, clear acceptance criteria, and small verifiable tasks.',
+    theory_content: `### Improve the Inputs, Not Just the Prompt
+
+Useful AI-assisted work starts with relevant context: the goal, existing conventions, constraints, and a small set of files or examples. Ask for a plan when a change spans multiple areas, then implement one verifiable slice at a time. State acceptance criteria and out-of-scope behavior explicitly. Share the smallest necessary code sample and never include secrets, personal data, or private customer content.
+
+Treat generated output as a proposal. Inspect the diff, run focused checks, and keep responsibility for design and correctness with the developer.`,
+    starter_code: {
+      html: `<h1>Task Brief Builder</h1>
+<label for="goal">Change goal</label>
+<textarea id="goal">Add a keyboard-accessible filter to the lesson list.</textarea>
+<pre id="brief"></pre>`,
+      css: `body { font: 1rem sans-serif; max-width: 42rem; margin: 2rem auto; }
+textarea { display: block; width: 100%; min-height: 6rem; }`,
+      js: `const goal = document.getElementById('goal');
+const brief = document.getElementById('brief');
+function renderBrief() {
+  brief.textContent = [
+    'Goal: ' + goal.value,
+    'Constraints: preserve existing behavior; do not expose private data.',
+    'Checks: keyboard use, empty state, and focused tests.'
+  ].join('\\n');
+}
+goal.addEventListener('input', renderBrief);
+renderBrief();`,
+    },
+    instructions: [
+      'Add sections for relevant files, expected behavior, and explicit non-goals.',
+      'Make the brief update live and ensure user text is rendered safely.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'lesson-ai-3',
+    module_id: 'mod-ai',
+    title: 'Lesson 3: Verification, Security & Responsible Use',
+    slug: 'ai-verification-security-responsible-use',
+    order_index: 3,
+    xp_reward: 100,
+    duration_mins: 30,
+    summary: 'Review generated changes for correctness, security, accessibility, and unintended scope.',
+    theory_content: `### Verify Before You Trust
+
+AI output can be plausible and still be incorrect, insecure, inaccessible, or inconsistent with a project. Review every changed line, check authorization and input handling, and run the narrowest test that could disprove the implementation. Compare the result with the acceptance criteria, inspect dependency changes, and ask for an explanation when behavior is unclear.
+
+Do not send credentials or confidential data to tools without approved protections. Record useful tests and decisions, but do not treat generated explanations as evidence that code is safe.`,
+    starter_code: {
+      html: `<h1>Change Review Checklist</h1>
+<ul id="checks"></ul>`,
+      css: `body { font: 1rem sans-serif; max-width: 40rem; margin: 2rem auto; }
+li { margin: 0.75rem 0; }`,
+      js: `const reviewItems = [
+  'Acceptance criteria are met',
+  'Authorization and input validation are checked',
+  'Keyboard and screen-reader behavior is tested',
+  'Focused automated checks pass',
+  'No secrets or unrelated changes are included'
+];
+const list = document.getElementById('checks');
+reviewItems.forEach((label) => {
+  const item = document.createElement('li');
+  item.textContent = label;
+  list.append(item);
+});`,
+    },
+    instructions: [
+      'Add a checkbox to each review item and report the number still unchecked.',
+      'Add a final review state that appears only when every check is complete.',
+    ],
+    created_at: '2026-01-01T00:00:00.000Z',
   }
 ];
 

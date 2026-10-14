@@ -17,10 +17,11 @@ import {
   ArrowRight,
   Sparkles,
   Trophy,
+  Loader2,
 } from 'lucide-react';
 
 export default function StudentQuestMapPage() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const [modules, setModules] = useState<Module[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [unlockedMap, setUnlockedMap] = useState<Record<string, boolean>>({});
@@ -59,7 +60,14 @@ export default function StudentQuestMapPage() {
     loadData();
   }, [user]);
 
-  if (!user) return null;
+  if (isLoading || !user) {
+    return (
+      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center gap-3 text-slate-500">
+        <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+        <span className="text-xs font-bold uppercase tracking-wider">Loading your quest map...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
