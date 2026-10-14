@@ -160,7 +160,7 @@ export const INITIAL_MODULES: Module[] = [
   }
 ];
 
-export const INITIAL_LESSONS: Lesson[] = [
+const LESSON_SEEDS: Lesson[] = [
   // Module 1 Lessons
   {
     id: 'lesson-html-1',
@@ -1429,6 +1429,119 @@ reviewItems.forEach((label) => {
     created_at: '2026-01-01T00:00:00.000Z',
   }
 ];
+
+const LESSON_TUTORIALS: Record<string, string[]> = {
+  'lesson-html-1': [
+    'Start with the document skeleton: doctype, html, head, and body.',
+    'Add a single page topic with a heading, then group supporting text into paragraphs.',
+    'Use strong or em only for meaning, and connect a descriptive link to a real section or page.',
+  ],
+  'lesson-html-2': [
+    'Write down each piece of information the form needs to collect.',
+    'Choose a control type for each value and connect every label using matching for and id attributes.',
+    'Add name attributes and suitable required, type, min, max, or minlength constraints, then test valid and invalid submissions.',
+  ],
+  'lesson-html-3': [
+    'Outline the page as header, navigation, main content, and footer before writing details.',
+    'Use article or section for related content and keep headings in a logical order.',
+    'Add useful alternative text to informative images and verify that links and controls make sense without visual styling.',
+  ],
+  'lesson-html-4': [
+    'Group related controls with fieldset and legend, and choose input types that match the data.',
+    'Add native constraints and clear labels; submit empty, malformed, and boundary values to see browser feedback.',
+    'Use picture or srcset for responsive images and add captions when media needs them.',
+  ],
+  'lesson-css-1': [
+    'Select an element and change its content size, padding, border, and margin one at a time.',
+    'Apply box-sizing: border-box and compare the rendered width before and after.',
+    'Create two competing rules, inspect which wins, then simplify the selectors rather than increasing specificity.',
+  ],
+  'lesson-css-2': [
+    'Set the parent to display: flex and identify its main axis from flex-direction.',
+    'Use justify-content for main-axis distribution, align-items for cross-axis alignment, and gap for spacing.',
+    'Resize the preview, enable wrapping when needed, and check that item order and spacing still make sense.',
+  ],
+  'lesson-css-3': [
+    'Sketch the content columns and choose Grid because rows and columns both matter.',
+    'Use repeat with minmax to define flexible tracks, then add a consistent gap.',
+    'Test narrow and wide widths plus long labels; add a breakpoint only when the content needs a layout change.',
+  ],
+  'lesson-css-4': [
+    'Define a small set of color, spacing, and radius custom properties on :root.',
+    'Apply the tokens to the component, then add visible hover, focus-visible, active, and disabled states.',
+    'Add a prefers-reduced-motion rule and verify contrast and keyboard focus in every state.',
+  ],
+  'lesson-js-1': [
+    'Represent fixed values with const and values that must be reassigned with let.',
+    'Choose strings, numbers, booleans, arrays, and objects to model the character data.',
+    'Render the values, update one value from an event, and inspect the result for empty or missing data.',
+  ],
+  'lesson-js-2': [
+    'Write the game rules as small steps: choose a secret, read a guess, compare, and report a result.',
+    'Use conditions for invalid input and comparisons, and update the number of attempts only after a valid guess.',
+    'Test too low, too high, correct, exhausted attempts, and reset; then extract repeated logic into functions.',
+  ],
+  'lesson-js-3': [
+    'Define the function contract: accepted input, returned value, and behavior for invalid input.',
+    'Convert each score to a number, filter out invalid values, and return a clear result for an empty list.',
+    'Test normal, empty, single-value, and malformed inputs without relying on the DOM.',
+  ],
+  'lesson-js-4': [
+    'Model each quest as an object with a stable id and the properties the interface needs.',
+    'Use filter to find unfinished quests and map to create display values; keep the original array unchanged.',
+    'Sort a copy by priority, render the result, and show a helpful message when there are no matches.',
+  ],
+  'lesson-dom-1': [
+    'Trigger a request from a user action and show a loading message immediately.',
+    'Await fetch, check response.ok, and parse JSON only after the response succeeds.',
+    'Render the result and provide a useful failure message; test offline or failed responses as well as success.',
+  ],
+  'lesson-dom-2': [
+    'Create elements with document.createElement and put user-provided labels in textContent.',
+    'Attach one click listener to the list parent and use event.target.closest to find the activated control.',
+    'Remove the matching row and test with items added after the listener was registered.',
+  ],
+  'lesson-dom-3': [
+    'Represent loading, success with results, success with no results, and failure as separate UI states.',
+    'Validate the HTTP status and response data shape before rendering the response.',
+    'Use AbortController for a request that becomes stale and ignore its abort error while preserving genuine errors.',
+  ],
+  'lesson-react-1': [
+    'Split the interface into a function component that returns a small, valid JSX tree.',
+    'Pass changing labels and values through props instead of hard-coding them inside the child.',
+    'Add one state value, update it from an event handler, and observe React render the new state.',
+  ],
+  'lesson-react-2': [
+    'Create state for the input and update it through onChange so the field is controlled.',
+    'On submit, prevent the browser reload, validate trimmed input, and update the collection immutably.',
+    'Derive the filtered items and result count from state, use stable keys, and show an empty state.',
+  ],
+  'lesson-react-3': [
+    'Use an effect only for synchronization with the network, and include all reactive dependencies.',
+    'Track loading and error states, check the response, and store the returned data.',
+    'Abort the request in the cleanup function and move data presentation into a component receiving props.',
+  ],
+  'lesson-ai-1': [
+    'State the user goal, relevant stack and code context, expected behavior, and constraints.',
+    'Break the request into acceptance criteria that can be checked against the result.',
+    'Review the generated diff, run a focused test, and revise the request when an assumption was unclear.',
+  ],
+  'lesson-ai-2': [
+    'Provide only the relevant conventions, files, input/output examples, and current failure.',
+    'List non-goals and sensitive information that must not be included; ask for a plan for multi-step work.',
+    'Implement one small slice, inspect its diff, run its check, and then provide the next needed context.',
+  ],
+  'lesson-ai-3': [
+    'Compare every changed line with the requested behavior and reject unrelated or unexplained edits.',
+    'Check authorization, validation, accessibility, dependencies, and possible exposure of sensitive data.',
+    'Run the narrowest meaningful tests, review their output, and record any remaining uncertainty before shipping.',
+  ],
+};
+
+export const INITIAL_LESSONS: Lesson[] = LESSON_SEEDS.map((lesson) => ({
+  ...lesson,
+  tutorial_steps: LESSON_TUTORIALS[lesson.id],
+}));
 
 export const INITIAL_QUIZZES: Quiz[] = [
   {

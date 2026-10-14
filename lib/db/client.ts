@@ -134,12 +134,17 @@ class DatabaseClient {
       this.setItem(STORAGE_KEYS.BADGES, initialBadges);
     }
 
-    if (localStorage.getItem(STORAGE_KEYS.LESSON_SEED_VERSION) !== '2') {
+    if (localStorage.getItem(STORAGE_KEYS.LESSON_SEED_VERSION) !== '3') {
       const lessons = this.getItem<Lesson[]>(STORAGE_KEYS.LESSONS, INITIAL_LESSONS);
-      const lessonIds = new Set(lessons.map((lesson) => lesson.id));
+      const seedById = new Map(INITIAL_LESSONS.map((lesson) => [lesson.id, lesson]));
+      const updatedLessons = lessons.map((lesson) => {
+        const tutorialSteps = seedById.get(lesson.id)?.tutorial_steps;
+        return tutorialSteps ? { ...lesson, tutorial_steps: tutorialSteps } : lesson;
+      });
+      const lessonIds = new Set(updatedLessons.map((lesson) => lesson.id));
       const newLessons = INITIAL_LESSONS.filter((lesson) => !lessonIds.has(lesson.id));
-      this.setItem(STORAGE_KEYS.LESSONS, [...lessons, ...newLessons]);
-      localStorage.setItem(STORAGE_KEYS.LESSON_SEED_VERSION, '2');
+      this.setItem(STORAGE_KEYS.LESSONS, [...updatedLessons, ...newLessons]);
+      localStorage.setItem(STORAGE_KEYS.LESSON_SEED_VERSION, '3');
     }
   }
 

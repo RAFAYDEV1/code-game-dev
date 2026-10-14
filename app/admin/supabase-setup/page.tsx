@@ -141,6 +141,7 @@ create table if not exists public.lessons (
   starter_code jsonb not null default '{"html": "", "css": "", "js": ""}'::jsonb,
   solution_code jsonb default '{"html": "", "css": "", "js": ""}'::jsonb,
   instructions jsonb not null default '[]'::jsonb,
+  tutorial_steps jsonb not null default '[]'::jsonb,
   created_at timestamptz default now()
 );
 

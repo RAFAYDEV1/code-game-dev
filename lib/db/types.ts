@@ -58,6 +58,7 @@ export interface Lesson {
   duration_mins: number;
   summary: string;
   theory_content: string;
+  tutorial_steps?: string[];
   starter_code: CodeBundle;
   solution_code?: CodeBundle;
   instructions: string[];

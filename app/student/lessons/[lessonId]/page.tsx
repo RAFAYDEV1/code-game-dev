@@ -175,12 +175,39 @@ export default function StudentLessonViewerPage() {
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 max-h-[650px] overflow-y-auto">
             <div className="flex items-center gap-2 text-indigo-500 font-bold text-xs uppercase tracking-wider">
               <BookOpen className="w-4 h-4" />
-              <span>Knowledge Scroll</span>
+              <span>Lesson Guide</span>
             </div>
+
+            <section className="rounded-xl bg-indigo-500/5 border border-indigo-500/15 p-4">
+              <h2 className="text-xs font-black uppercase tracking-wider text-indigo-500 mb-1">
+                What You Will Learn
+              </h2>
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                {lesson.summary}
+              </p>
+            </section>
 
             <div className="prose dark:prose-invert prose-xs max-w-none text-slate-700 dark:text-slate-300 leading-relaxed space-y-3 whitespace-pre-wrap font-sans text-xs">
               {lesson.theory_content}
             </div>
+
+            {lesson.tutorial_steps && lesson.tutorial_steps.length > 0 && (
+              <section className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-3">
+                  Guided Tutorial
+                </h2>
+                <ol className="space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                  {lesson.tutorial_steps.map((step, index) => (
+                    <li key={`${lesson.id}-tutorial-${index}`} className="flex items-start gap-2.5">
+                      <span className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-500 font-black text-[10px] flex items-center justify-center shrink-0">
+                        {index + 1}
+                      </span>
+                      <span className="leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             {/* Practical Quest Instructions Checklist */}
             {lesson.instructions && lesson.instructions.length > 0 && (

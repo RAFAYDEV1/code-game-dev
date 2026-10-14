@@ -31,6 +31,9 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Seed an ordered beginner-to-advanced lesson path for every module.
 -- Existing lesson IDs are left untouched so admin edits are preserved.
+alter table public.lessons
+  add column if not exists tutorial_steps jsonb not null default '[]'::jsonb;
+
 INSERT INTO public.lessons (
   id, module_id, title, slug, order_index, xp_reward, duration_mins,
   summary, theory_content, instructions
@@ -120,3 +123,31 @@ INSERT INTO public.lessons (
    $lesson$Review every changed line and check authorization, input handling, accessibility, dependencies, and scope. Run the narrowest useful tests and compare results with acceptance criteria. Do not send credentials or confidential data to unapproved tools.$lesson$,
    jsonb_build_array('Create a review checklist that covers behavior and security.', 'Verify each item and report incomplete checks.'))
 ON CONFLICT (id) DO NOTHING;
+
+-- Update only tutorial_steps so rerunning this seed preserves admin-authored lesson content.
+UPDATE public.lessons AS lesson
+SET tutorial_steps = tutorial.steps
+FROM (VALUES
+  ('lesson-html-1', jsonb_build_array('Start with the document skeleton: doctype, html, head, and body.', 'Add one page topic with a heading, then group supporting text into paragraphs.', 'Use emphasis for meaning and connect a descriptive link to a real destination.')),
+  ('lesson-html-2', jsonb_build_array('List the information the form needs to collect.', 'Choose suitable controls and connect each label using matching for and id attributes.', 'Add name attributes and native constraints, then test valid and invalid submissions.')),
+  ('lesson-html-3', jsonb_build_array('Outline the page as header, navigation, main content, and footer.', 'Use article or section for related content and keep headings in logical order.', 'Add useful image alternatives and verify links make sense without styling.')),
+  ('lesson-html-4', jsonb_build_array('Group related controls with fieldset and legend, and choose suitable input types.', 'Add constraints and test empty, malformed, and boundary values.', 'Use picture or srcset for responsive images and add captions when media needs them.')),
+  ('lesson-css-1', jsonb_build_array('Change content size, padding, border, and margin one at a time.', 'Apply box-sizing: border-box and compare the rendered width.', 'Create competing rules, inspect which wins, and simplify selectors.')),
+  ('lesson-css-2', jsonb_build_array('Set the parent to display: flex and identify its main axis.', 'Use justify-content, align-items, and gap for layout and spacing.', 'Resize the preview, enable wrapping if needed, and check item order.')),
+  ('lesson-css-3', jsonb_build_array('Sketch the content columns and choose Grid when rows and columns matter.', 'Use repeat with minmax to define flexible tracks and a consistent gap.', 'Test narrow and wide widths plus long labels; add breakpoints when content needs them.')),
+  ('lesson-css-4', jsonb_build_array('Define reusable color, spacing, and radius properties on :root.', 'Add visible hover, focus-visible, active, and disabled states.', 'Respect prefers-reduced-motion and check contrast and keyboard focus.')),
+  ('lesson-js-1', jsonb_build_array('Use const for stable bindings and let for reassigned values.', 'Choose strings, numbers, booleans, arrays, and objects to model character data.', 'Render the values, update one from an event, and inspect missing-data behavior.')),
+  ('lesson-js-2', jsonb_build_array('Write the rules as steps: choose a secret, read a guess, compare, and report.', 'Handle invalid input and update attempts only after valid guesses.', 'Test low, high, correct, exhausted, and reset paths; extract repeated logic.')),
+  ('lesson-js-3', jsonb_build_array('Define the function contract: input, output, and invalid-input behavior.', 'Convert scores, filter invalid values, and define the empty-list result.', 'Test normal, empty, single-value, and malformed inputs without the DOM.')),
+  ('lesson-js-4', jsonb_build_array('Model each quest with a stable id and the properties the interface needs.', 'Use filter and map to derive display data without mutating the source.', 'Sort a copy, render the result, and show a useful no-match state.')),
+  ('lesson-dom-1', jsonb_build_array('Trigger a request from a user action and show a loading state.', 'Await fetch, check response.ok, and parse JSON after success.', 'Render the result and show a useful failure message; test success and failure.')),
+  ('lesson-dom-2', jsonb_build_array('Create elements with createElement and put user text in textContent.', 'Add one listener to the list parent and find the activated control from the event target.', 'Remove the matching row and test with items added after listener setup.')),
+  ('lesson-dom-3', jsonb_build_array('Represent loading, success, empty results, and failure separately.', 'Validate the response status and data shape before rendering.', 'Use AbortController for stale requests and distinguish aborts from real errors.')),
+  ('lesson-react-1', jsonb_build_array('Split the interface into a function component that returns valid JSX.', 'Pass changing labels and values through props instead of hard-coding them.', 'Add state, update it from an event, and observe the rendered result.')),
+  ('lesson-react-2', jsonb_build_array('Create input state and update it through onChange.', 'Prevent form reload, validate trimmed input, and update collections immutably.', 'Derive filtered items and counts, use stable keys, and show an empty state.')),
+  ('lesson-react-3', jsonb_build_array('Use an effect for network synchronization and include reactive dependencies.', 'Track loading and error states, check the response, and store returned data.', 'Abort requests during cleanup and move presentation into a component using props.')),
+  ('lesson-ai-1', jsonb_build_array('State the goal, relevant context, expected behavior, and constraints.', 'Turn the request into acceptance criteria that can be checked.', 'Review the generated diff, run a focused test, and clarify missed assumptions.')),
+  ('lesson-ai-2', jsonb_build_array('Provide relevant conventions, files, examples, and current behavior.', 'List non-goals and excluded sensitive information; request a plan for broad work.', 'Implement one small slice, inspect its diff, and run its check before continuing.')),
+  ('lesson-ai-3', jsonb_build_array('Compare every changed line with requested behavior and remove unrelated edits.', 'Review authorization, validation, accessibility, dependencies, and sensitive data handling.', 'Run focused tests and record any remaining uncertainty before shipping.'))
+) AS tutorial(id, steps)
+WHERE lesson.id = tutorial.id;

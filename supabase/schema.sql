@@ -63,8 +63,12 @@ create table if not exists public.lessons (
   starter_code jsonb not null default '{"html": "", "css": "", "js": ""}'::jsonb,
   solution_code jsonb default '{"html": "", "css": "", "js": ""}'::jsonb,
   instructions jsonb not null default '[]'::jsonb,
+  tutorial_steps jsonb not null default '[]'::jsonb,
   created_at timestamptz default now()
 );
+
+alter table public.lessons
+  add column if not exists tutorial_steps jsonb not null default '[]'::jsonb;
 
 -- 5. QUIZZES TABLE
 create table if not exists public.quizzes (
